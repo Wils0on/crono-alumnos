@@ -4,18 +4,44 @@ import { DashboardPage } from './pages/DashboardPage';
 import { CronometroPage } from './pages/CronometroPage';
 import { LoginPage } from './pages/LoginPage';
 import { ImportarExcelPage } from './pages/ImportarExcelPage';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import './App.css';
 
 export function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Rutas públicas */}
         <Route path="/" element={<RankingPage />} />
         <Route path="/ranking" element={<RankingPage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/admin/cronometro" element={<CronometroPage />} />
-        <Route path="/admin/importar" element={<ImportarExcelPage />} />
+
+        {/* Rutas protegidas (requieren sesión) */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/cronometro"
+          element={
+            <ProtectedRoute>
+              <CronometroPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/importar"
+          element={
+            <ProtectedRoute>
+              <ImportarExcelPage />
+            </ProtectedRoute>
+          }
+        />
+
         <Route path="*" element={<RankingPage />} />
       </Routes>
     </BrowserRouter>
