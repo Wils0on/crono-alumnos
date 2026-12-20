@@ -19,28 +19,26 @@ export const studentsService = {
       return mockStudents;
     }
 
-    try {
-      const { data, error } = await supabase
-        .from('students')
-        .select('*')
-        .eq('active', true)
-        .order('last_name', { ascending: true });
+    const { data, error } = await supabase
+      .from('students')
+      .select('*')
+      .order('last_name', { ascending: true });
 
-      if (error) throw error;
-      return data || [];
-    } catch {
-      return mockStudents;
+    if (error) {
+      console.error('Error al cargar alumnos de Supabase:', error);
+      throw error;
     }
+
+    return data || [];
   },
 
   async addStudent(studentData: Omit<Student, 'id' | 'created_at'>): Promise<Student> {
-    const newStudent: Student = {
-      ...studentData,
-      id: 's-' + Date.now(),
-      created_at: new Date().toISOString(),
-    };
-
     if (!isSupabaseConfigured || !supabase) {
+      const newStudent: Student = {
+        ...studentData,
+        id: 's-' + Date.now(),
+        created_at: new Date().toISOString(),
+      };
       const current = await this.getStudents();
       const updated = [newStudent, ...current];
       localStorage.setItem(LOCAL_STORAGE_STUDENTS_KEY, JSON.stringify(updated));
