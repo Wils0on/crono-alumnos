@@ -26,16 +26,16 @@ export const RankingTable: React.FC<RankingTableProps> = ({ rankings, loading = 
   }
 
   return (
-    <div className="overflow-x-auto shadow-sm rounded-xl border border-slate-200 bg-white">
-      <table className="min-w-full divide-y divide-slate-200">
+    <div className="w-full overflow-x-auto shadow-sm rounded-xl border border-slate-200 bg-white">
+      <table className="w-full min-w-[560px] divide-y divide-slate-200">
         <thead className="bg-slate-50 text-slate-700 text-xs uppercase font-semibold">
           <tr>
-            <th scope="col" className="px-6 py-3.5 text-center w-20">Puesto</th>
-            <th scope="col" className="px-6 py-3.5 text-left">Alumno / Atleta</th>
-            <th scope="col" className="px-6 py-3.5 text-center">Curso</th>
-            <th scope="col" className="px-6 py-3.5 text-center">Género</th>
-            <th scope="col" className="px-6 py-3.5 text-right font-bold">Mejor Marca</th>
-            <th scope="col" className="px-6 py-3.5 text-center">Intentos</th>
+            <th scope="col" className="px-3 sm:px-6 py-3.5 text-center w-16 sm:w-20">Puesto</th>
+            <th scope="col" className="px-3 sm:px-6 py-3.5 text-left">Alumno / Atleta</th>
+            <th scope="col" className="px-3 sm:px-6 py-3.5 text-center">Curso</th>
+            <th scope="col" className="px-3 sm:px-6 py-3.5 text-center hidden sm:table-cell">Género</th>
+            <th scope="col" className="px-3 sm:px-6 py-3.5 text-right font-bold">Mejor Marca</th>
+            <th scope="col" className="px-3 sm:px-6 py-3.5 text-center hidden md:table-cell">Intentos</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-200 text-sm">
@@ -52,26 +52,26 @@ export const RankingTable: React.FC<RankingTableProps> = ({ rankings, loading = 
 
             return (
               <tr key={row.student_id} className={`hover:bg-slate-50/80 transition-colors ${isPodium ? 'bg-slate-50/50 font-medium' : ''}`}>
-                <td className="px-6 py-4 whitespace-nowrap text-center">
+                <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-center">
                   <span className={`inline-flex items-center justify-center w-8 h-8 rounded-full font-bold text-xs ${rankBadgeColor}`}>
                     {row.rank === 1 ? '🥇 1' : row.rank === 2 ? '🥈 2' : row.rank === 3 ? '🥉 3' : row.rank}
                   </span>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-slate-900 font-semibold">
+                <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-slate-900 font-semibold">
                   {row.student_name}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-center text-slate-600">
+                <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-center text-slate-600">
                   <span className="px-2.5 py-1 bg-slate-100 rounded-md text-xs font-medium">
                     {row.grade}
                   </span>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-center text-slate-500 text-xs">
+                <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-center text-slate-500 text-xs hidden sm:table-cell">
                   {row.gender}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-right font-mono font-bold text-emerald-700 text-base">
+                <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-right font-mono font-bold text-emerald-700 text-sm sm:text-base">
                   {row.formatted_value}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-center text-slate-500">
+                <td className="px-3 sm:px-6 py-4 whitespace-nowrap text-center text-slate-500 hidden md:table-cell">
                   {row.attempts_count}
                 </td>
               </tr>
